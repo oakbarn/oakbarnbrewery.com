@@ -22,7 +22,7 @@
   .btn:hover { filter:brightness(1.08); }
   .small { font-size:.92rem; color:var(--muted); }
   a { color:var(--oak); }
-  .code { width:100%; font:14px/1.4 Consolas,"Courier New",monospace; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); resize:none; word-break:break-all; }
+  .code { width:100%; max-width:360px; text-align:center; letter-spacing:2px; font:700 26px/1.4 Consolas,"Courier New",monospace; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); resize:none; word-break:break-all; }
   ol li { margin:4px 0; }
   footer { text-align:center; color:var(--muted); font-size:.9rem; padding:24px 0 40px; }
   footer .biz { margin-top:6px; }
@@ -38,16 +38,16 @@
   <section>
     <h2>Your Patron code</h2>
     <p>Thank you for helping Skynet Panel grow. Here is your Patron code. It is good until <strong id="until">the end of the sixth month from now</strong>.</p>
-    <textarea id="code" class="code" rows="4" readonly aria-label="Your Patron code"></textarea>
+    <input id="code" class="code" type="text" readonly aria-label="Your Patron code">
     <p><button class="btn" id="copy" type="button">Copy Patron code</button></p>
     <h2>How to use it</h2>
     <ol>
       <li>Open Skynet Panel and sign in as an Admin.</li>
       <li>Go to <strong>Settings &gt; Patron</strong>.</li>
-      <li>Paste the whole code in <strong>Patron code</strong> and click <strong>Save Patron code</strong>.</li>
+      <li>Type or paste the code in <strong>Patron code</strong> and click <strong>Save Patron code</strong>.</li>
       <li>To show your own name on the Menu Bar, type it in <strong>Brewery Name</strong> on <strong>&#9776; Menu &gt; Default settings</strong>.</li>
     </ol>
-    <p class="small">Keep this page or copy the code somewhere safe: you can paste it on every Brain you own. When it ends, renew on <a href="./#patron">oakbarnbrewery.com</a> and paste the new code the same way. The code holds no email address. PayPal emails you a receipt; questions to <a href="mailto:support@oakbarnbrewery.com">support@oakbarnbrewery.com</a>.</p>
+    <p class="small"><strong>Your Patron plan renews by itself</strong> every 6 months through PayPal. When your code ends, come back to this page for your new code: bookmark it now (https://oakbarnbrewery.com/patron-thank-you.html). Do not sign up again. Each code works once on each Brain you own. The code holds no name and no email address. PayPal emails you a receipt; questions to <a href="mailto:support@oakbarnbrewery.com">support@oakbarnbrewery.com</a>.</p>
     <p><a class="btn" href="./">Go to the OakBarn Brewery home page</a></p>
   </section>
 
@@ -57,71 +57,72 @@
   </footer>
 </div>
 <script>
-// One shared Patron code per month (Skynet Rule 12.4). Each works from the end of the month before to the end of the 6th month after,
-// so a code read ahead of time does nothing until its own month. Made with tools/patron-code.js; the key is never on this site.
+// One shared 12-letter Patron code per month (Skynet Rule 12.4). Each works from the end of the month before to the end of the 6th
+// month after, so a code read ahead of time does nothing until its own month. Made with Skynet's tools/patron-codes.js, which also
+// puts their scrambled form in Skynet; making new ones means changing both together.
 // The last month here is 2031-12: add more codes before then.
 var CODES = {
-  "2026-12": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjctMDYtMzAiLCJpZCI6IjZmODBhMTkxZWIwYSIsImZyb20iOiIyMDI2LTExLTMwIn0.RlHZMSKLO0nON0EzXOnSwM6u4VqRxxYREnSOW9OoQGc5HE7tohBLsVsL-HtJJGCEMme3s220tbvH3To_Bes3Ag",
-  "2027-01": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjctMDctMzEiLCJpZCI6IjFmZGNhMWVhZjVlNiIsImZyb20iOiIyMDI2LTEyLTMxIn0.KoCNdQSNFAS8G1Xxl8pEI-H4aewL8U3nKFrQ8W_cyzPQGP_qRPo4CKYyGmfkjYKEs9a6WWKV1I9uwcKk-SQzDQ",
-  "2027-02": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjctMDgtMzEiLCJpZCI6ImQ4N2M5ZTFjODNiYSIsImZyb20iOiIyMDI3LTAxLTMxIn0.9JC1qnBZpdOHNbWoRpsk1Jb_-LieWyCx_utT2lo0NLOG38AUwyKmewYGKKuOt6jfBg5n9mRQqU8MxThcqfgAAQ",
-  "2027-03": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjctMDktMzAiLCJpZCI6IjgzZjE3ODMxM2E4NCIsImZyb20iOiIyMDI3LTAyLTI4In0.rxrDj58GuEpXIJOpLBUIbC7TqIg-Fh3B1gnApTg-jo80a4IfGweIfI2PA_dJYZxVp9znwQYC655MWxTZM1mdCA",
-  "2027-04": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjctMTAtMzEiLCJpZCI6IjQzYThkYTdmZDA5MCIsImZyb20iOiIyMDI3LTAzLTMxIn0.xuB5UJ6JmBxCSomrMRasm297x-g1JHV7D2dJ93mNcnKJdNAySEDNEJUliVl1yA8U-E3hGFzylWypq_5zr7yLCw",
-  "2027-05": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjctMTEtMzAiLCJpZCI6IjU0MzEyN2YwZTI2MSIsImZyb20iOiIyMDI3LTA0LTMwIn0.6BA0R46FAmF7wySlciuwyGeu21hdJY57DtwK71-34uiDmuwbpO4PR6wz2Zp6aX2CaQTGMmN8TymY_KqmRZpJDQ",
-  "2027-06": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjctMTItMzEiLCJpZCI6IjNhZDcwYWNlYzlmYyIsImZyb20iOiIyMDI3LTA1LTMxIn0.9agFC6sYP565DhcRsVdf1YgbZTus460TeywQfjCSMmjZyWO0EfeqXubN9KKGFU4a932UnFMa271FY5lXyPgZDg",
-  "2027-07": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjgtMDEtMzEiLCJpZCI6IjNmNWNiNzliZjc0ZSIsImZyb20iOiIyMDI3LTA2LTMwIn0.bN1lxC054JFOFfaqROPSHQGMpjQhAdOzcrzPhohQimTajD8q_vq9PA3whcnQd11vGmgUdPN6UQJG8sar52uKCQ",
-  "2027-08": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjgtMDItMjkiLCJpZCI6IjE0NjA5MTI1YmM3ZSIsImZyb20iOiIyMDI3LTA3LTMxIn0.3PmLGZilN9L99msBYc9qbFcWYdODrZVvCMyQNCd9o1Z7QNZ86pFNqOdEAJ9RN62WZfm5gx3AwSd866mRbyg1AA",
-  "2027-09": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjgtMDMtMzEiLCJpZCI6IjI1NzAxN2U5NjdhZiIsImZyb20iOiIyMDI3LTA4LTMxIn0.Xl_Lb_BEj6fMjmzGPMROrRshWQf3NBHcib9wgPq7LpW6Z-6JI1y2q1nXOonjJGex606iL7ynGncs9DaeUSpVCw",
-  "2027-10": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjgtMDQtMzAiLCJpZCI6IjRhZTUwZDYwY2NiZCIsImZyb20iOiIyMDI3LTA5LTMwIn0.zg71QYMEH6ARTWJJRjP1t5Ctc3UMtXDN5zeh0588EjfVK4bb44hvoie0H-ito4BI6R3lJE7AZEjS6MURUR1HAg",
-  "2027-11": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjgtMDUtMzEiLCJpZCI6IjMxNzFkOTJjYTE2YSIsImZyb20iOiIyMDI3LTEwLTMxIn0.ZP4zodJ69V5PTQaDXeJrrKpBe2Qd-ssa0hMweO9ya964ZPeIGnbeAhDNitWL7S91yqIL2NgtZ4l9sRc9uhwoAA",
-  "2027-12": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjgtMDYtMzAiLCJpZCI6IjJkYmE4NDEzYzE2YSIsImZyb20iOiIyMDI3LTExLTMwIn0.BYK7YOr2_BoIHw02-igH3Wm0ZLP_BuR2jWnUm6H0nBSjLpuMicPEClbY4v4KuhQBNIEQNKBAHBflAX3zk_49BQ",
-  "2028-01": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjgtMDctMzEiLCJpZCI6ImQ1MzFiMmRiZmM5ZSIsImZyb20iOiIyMDI3LTEyLTMxIn0.WtU51HjYsc8KoknHnVINg7hOux21cYwUcZQlsSyjlCFziraoI0N1ZSXTGoXzoK4U3UE2ZZRU2SSLAfERlm9-Bg",
-  "2028-02": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjgtMDgtMzEiLCJpZCI6IjlkYmZhY2ViZDlmMyIsImZyb20iOiIyMDI4LTAxLTMxIn0.kRpCtBVQNsWSPWNqkCK7xNsgt2Gb4KZnvnkjm7bMUDVyYBXv7Gp5ZzGKjN2_ueglXftb3_TekoBcMP8ssZoeAg",
-  "2028-03": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjgtMDktMzAiLCJpZCI6IjdlNDMwNjU4ODU0ZiIsImZyb20iOiIyMDI4LTAyLTI5In0.VME0fC2YyQlel5oWM-oXZL97LBlS7xI5NHgKNQG4vQT8xtyxQIYi-oiwYJe9-gbbB3x3zLJDQ_jQr9NxY96VDQ",
-  "2028-04": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjgtMTAtMzEiLCJpZCI6ImNmNGZkODExMWNlZiIsImZyb20iOiIyMDI4LTAzLTMxIn0.OLtE51NIduFGrAnCUGZsFW62W0WwQGOjs4fZ2_AOdaqg56_iFN2xPmnOf330MZk1tz16TVq4G3-bNi-hFISFDA",
-  "2028-05": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjgtMTEtMzAiLCJpZCI6IjlkNTMyMzA4NGEyMSIsImZyb20iOiIyMDI4LTA0LTMwIn0.SsPaGK6ojvzVKsibjVkiDLTGtLftW6mVAFm4FfVtYjsP75ctPHRBnktuXWWcMrd4Y56903wbZC3gwlI385uKCQ",
-  "2028-06": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjgtMTItMzEiLCJpZCI6IjM1ZjQ1OGIyNDU0NCIsImZyb20iOiIyMDI4LTA1LTMxIn0.hQtEFjfQpReCFfegLB0IAdx2enwZF9k0boqLaA-PkuCKhY_D4CAVGlQKwfBJGoFUWSvh4zKs4Hll7d5QGqTGBw",
-  "2028-07": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjktMDEtMzEiLCJpZCI6ImVjYTc2YzgxMWY4YyIsImZyb20iOiIyMDI4LTA2LTMwIn0.evriZD1_bSFpQ3mGhkODTSiYhCpn43CLvp_EnBxIQb1H1qhs2hxYxCLJZZUf7TKz6ehjnTAfC6o5xczm_HJFBg",
-  "2028-08": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjktMDItMjgiLCJpZCI6IjQzMTYzMjgzMGFmNyIsImZyb20iOiIyMDI4LTA3LTMxIn0.QuN35u0aHwsLDSJv06JfjuYXARbTxuWqwCFt6GwhYax1bQjfgRRtB938BD1wJKhhjHDl_tlfFL74P7Hc1UjaDA",
-  "2028-09": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjktMDMtMzEiLCJpZCI6ImI1YzRhYzNhN2JiNiIsImZyb20iOiIyMDI4LTA4LTMxIn0.4jmIX3I19aZqpZkcM5dS8-v84kofNl9HUg1PUjD_Ftyt91Pf6K1jYffMYmmXgFhnQDyFNkACAkuONHuW8r3EAw",
-  "2028-10": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjktMDQtMzAiLCJpZCI6ImIwM2RiNGRlMWE2YiIsImZyb20iOiIyMDI4LTA5LTMwIn0.izWCSpIL1oGxqE6lAKbb-oWiwzLVS3Hm9QSyNAW4Q0_Ftly-W3JbDm8p_pxV8CZ1d_0BR5bpz7KsvMVlcj9yAQ",
-  "2028-11": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjktMDUtMzEiLCJpZCI6IjlkNWMzOWNjOWQzYyIsImZyb20iOiIyMDI4LTEwLTMxIn0.P4guhyP6BT0Km6eJ_l6_nI8jbGLdht8_F53ATF3Daeb-NMKwt4uK9p3_oZ2zHIB3-jWPdpxQG16HmcmHWoQSBA",
-  "2028-12": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjktMDYtMzAiLCJpZCI6ImIxMzg1MzRkYjg3MSIsImZyb20iOiIyMDI4LTExLTMwIn0.fyZiG37NnO9i8iwL1ISTQPgCXFPjN8JY4682aVj0lLTJvQ-A2kOl8mMlSyL3CqVkFMeM-0JdRJp60YoN9XYRCQ",
-  "2029-01": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjktMDctMzEiLCJpZCI6IjFlOGVhZmFkMmRlYyIsImZyb20iOiIyMDI4LTEyLTMxIn0.07fzm_nObpOKcOEdg38F0ju7g5ZFZkCB-ngvwgJGu52mN0j0XgUie_VnN85NbMvSwlYD7LUv8inWHvkAyjeFCQ",
-  "2029-02": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjktMDgtMzEiLCJpZCI6ImY4YWFjYzZiOGViMSIsImZyb20iOiIyMDI5LTAxLTMxIn0.8RrC5uM_IUytVCAIqdUgvfZ5k0aPla4nZQZH67XuHnHF8tPIEVw8SEbUlurxLrX2wOlTkpJ2cW8Eg5aLds0SBw",
-  "2029-03": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjktMDktMzAiLCJpZCI6IjE5OTRlYTUxMGEwMiIsImZyb20iOiIyMDI5LTAyLTI4In0.TlEnjIH81JqqCl7moGuaj7JZRHL6-MM3Yo-WPiLk2ya0ZaPmgz4yDGidkySBYnOe2ci7L6ih2QNxYKOnqDM_Dw",
-  "2029-04": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjktMTAtMzEiLCJpZCI6IjE2ZWQ1NWExMDFmNiIsImZyb20iOiIyMDI5LTAzLTMxIn0.uTAJqyRZU6zm2bUtmcDSrXAhktcv2NUNbSi62O113nCRKdOKGGuhTghaIyfUPERBBCbWzXgOJlu_iRUErSirBw",
-  "2029-05": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjktMTEtMzAiLCJpZCI6Ijg4YzJjNWZmMjI2ZCIsImZyb20iOiIyMDI5LTA0LTMwIn0.WyC5VDapyTqoovZcm4MIWgKKHZKjh9EojGYnoCU1WBWq-2xETyH9Yomlo4N909bW7W-TUVNZ3r00TdBHgHZZAw",
-  "2029-06": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMjktMTItMzEiLCJpZCI6ImI2YTIyYjQ3NDNmNyIsImZyb20iOiIyMDI5LTA1LTMxIn0.ICE_WWcbdEkpS9YUpkfAYqIH2cY-xbNv17objuii8eUapHEOl9oPB9PL9bUIjHHMiw1rcXLFW3i1gRCbT2W1DQ",
-  "2029-07": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzAtMDEtMzEiLCJpZCI6ImEyNjcxMGI5M2VmNCIsImZyb20iOiIyMDI5LTA2LTMwIn0.xZEpI5CHcMirLUcIC4PrQjMLktRGtKgwGJGcfWOPsHoAHDk3r712TQua84Vew08qTtu1DqzXXsV_0hErgSh-DQ",
-  "2029-08": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzAtMDItMjgiLCJpZCI6IjA2ZmM0ZThiNTY4OSIsImZyb20iOiIyMDI5LTA3LTMxIn0.eUhDy-lMRuWOrNFa-xPleD9AiseDxloicvEacuxfyn72NafaW2wfoPkrtXM6Sd9pefEvNr00Tl92qqtwylSbDg",
-  "2029-09": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzAtMDMtMzEiLCJpZCI6ImUwZTliMjIxODc1MiIsImZyb20iOiIyMDI5LTA4LTMxIn0.CBVDdGCrOSVDjSdUN9GHN7uew8DmnKzuELIOKo5ltA4B3pEH3dN_Q0m-TMvzGnvAWSTuosF_PWJBqLUkZx3mAQ",
-  "2029-10": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzAtMDQtMzAiLCJpZCI6IjY2N2M0YzliNjVmMyIsImZyb20iOiIyMDI5LTA5LTMwIn0.a6Pdq8G18y77NGcJgS05x77z51q9IkPSuarsWpl4wxnBuP1w4ckUXZYZP9yy2AFAd8Anv1kThWaFJ9Xg936uBA",
-  "2029-11": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzAtMDUtMzEiLCJpZCI6ImNlNDRkNjM5NzZlZSIsImZyb20iOiIyMDI5LTEwLTMxIn0.nABxFYnDdxIL3VlD84w4y8Wn-PStPb-qHnjBj_bIVU-68VgY3FW5iOp6oyY-u1i5tnuf4-BwG5NCkj0tzk4oDw",
-  "2029-12": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzAtMDYtMzAiLCJpZCI6IjczM2Q1NTlkYWNmYyIsImZyb20iOiIyMDI5LTExLTMwIn0.Oq7K77X7m806u8fO2KB8VeFAsuBG4-GgA_v0RfLYMjoLumXG7mC_g1SPsxwii0gZ28RCIbhrrdwhqXOKo37YCA",
-  "2030-01": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzAtMDctMzEiLCJpZCI6IjQwNGZmOTMyMzZiYSIsImZyb20iOiIyMDI5LTEyLTMxIn0.vC6KZF0gmAyPzxO84Hmzc--SJ6cEH21bOOKB8IwzmvnP6DXO_z4coeyDZvyPZaFXgMegL1sUAqNDmZb_mJu8Bw",
-  "2030-02": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzAtMDgtMzEiLCJpZCI6ImZiMzY3YWQzNjQzZCIsImZyb20iOiIyMDMwLTAxLTMxIn0.JXlH7FKzNGfzWVKsfuv6ktz5qF8GNt1R7pgMQf4-4VmPaFnzD0JovzGa-PEiAOkNyx_AjQ1JkFGlnVHAT_EkAQ",
-  "2030-03": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzAtMDktMzAiLCJpZCI6ImU2MmFlMDNiYTFkNSIsImZyb20iOiIyMDMwLTAyLTI4In0.BCoc5eZplN-lnYiXb3Mus_z--hqihdjUZ9YLvqbCYPKIFBRtmVKMcJ2EMAuLprW_EoVNibdce1x1EUVgC8gzDQ",
-  "2030-04": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzAtMTAtMzEiLCJpZCI6IjFhNWI3NDZlMzQxYSIsImZyb20iOiIyMDMwLTAzLTMxIn0.m51qzoXzW2d12QmgpiTQplRhXkZChfaxwqMRTV3wdHUMKN4TO9jg0AO31zJd-QQSMNRGTQJAqCX-6Ya-hOzlCg",
-  "2030-05": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzAtMTEtMzAiLCJpZCI6ImQzOWYyZTQyZTI0ZiIsImZyb20iOiIyMDMwLTA0LTMwIn0.JvOx4nevHkqCiXbPpFSVs56jV1VlYUrkGASBtwVAaWuRe9PWDryUNtgrcAEQ_08x8PWPf3bBIu987BVO7wEkDw",
-  "2030-06": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzAtMTItMzEiLCJpZCI6ImMwMGRlYTFkNDRjNCIsImZyb20iOiIyMDMwLTA1LTMxIn0.3IvsSoA7FfMCniV4xbohZzotnnNVt6k-pScMqoevof3ebg8ofClENMml5VVjsmf4ZO0-mJBCvlS4IZrDlD0IAw",
-  "2030-07": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzEtMDEtMzEiLCJpZCI6IjBlOWE1OTg5ZjhkMyIsImZyb20iOiIyMDMwLTA2LTMwIn0.n9PaBrbOBinbcyfnp5BLf2lt8L-cM4SSkZ9Up4I3oT7pUFgLiNUGR5iBPhaPAX7-v0K-8BB8ifJGgWX8jHLTBA",
-  "2030-08": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzEtMDItMjgiLCJpZCI6IjA2ZjI0NTgzNDE5ZSIsImZyb20iOiIyMDMwLTA3LTMxIn0.U3MUzfP6qJfJLdapFxDDoNa6wHadi0JoUQSMMYLLD_KLYVPvO4EXk96hf0mi0AsqM2fphm9DinstJ4OlYpHeDg",
-  "2030-09": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzEtMDMtMzEiLCJpZCI6IjE4ZjJmNTZiMjhiNSIsImZyb20iOiIyMDMwLTA4LTMxIn0.7xKLjAVH2Tee_xSWz8HLHXWiTv4gdfvhwLlDwYCVJuPh4SWpvUfBdj89EB7eCLq9-Sry_3fjf6iS2Xq5AtIDBg",
-  "2030-10": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzEtMDQtMzAiLCJpZCI6ImY4NzA4ZjU5ODcwMCIsImZyb20iOiIyMDMwLTA5LTMwIn0.fu788UzBgw8M1gzTPXA_tlMhDgxY6Du8McVfXHxog299vaQhsl9WI-wx92L_BrEpspfc_No5NY_HWXGqxgVFAg",
-  "2030-11": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzEtMDUtMzEiLCJpZCI6IjIyYmZlNzc3ZjY1NyIsImZyb20iOiIyMDMwLTEwLTMxIn0.lIMTbqhKQ0zht8u5SrfPQx3n6pD5ax9UtgUP4jF_m5xJTFggw2ZiJ1Bff_dwl0SjWmae37p5lqbwx6LqvpesBA",
-  "2030-12": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzEtMDYtMzAiLCJpZCI6ImY1YzY3NDU0YzcyYSIsImZyb20iOiIyMDMwLTExLTMwIn0.gwGsVcTPQidAkyyp-lzBCAMdFVqb9Lb_Wn7NHr6i53ScKMzdJNHEzUJ3vnI2Io0lmFL_wL2GdUG-OgMX6w9vBw",
-  "2031-01": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzEtMDctMzEiLCJpZCI6ImVmZDk5NzE2NmUxNyIsImZyb20iOiIyMDMwLTEyLTMxIn0.StcmKWruecgvM65fWyfxLz8CJtQMzHtSepJ6IktO7rCtHSPuygTIbdJ5ol-zXphxps3d_v4z7QVNesOoPL9NCw",
-  "2031-02": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzEtMDgtMzEiLCJpZCI6IjI0YjdlMWFkZDFkYiIsImZyb20iOiIyMDMxLTAxLTMxIn0.BQO8KYbIEPBfdNGA7fcMVMhiNWMRdgRCauU0P3iiIIxs8LxlGIlaQyVZM6KRnZrCUxOuOUcSjKc6kcl-1Y1KBw",
-  "2031-03": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzEtMDktMzAiLCJpZCI6ImVhNjc1ZDAxN2MwMiIsImZyb20iOiIyMDMxLTAyLTI4In0.VhdHUl1T7wQuWx1FqZwBhJAo82UZZe3fpXlud835YOBsQPDAJ4inYckSspSRoH53zts52VTIRVgflaNW2RNQBA",
-  "2031-04": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzEtMTAtMzEiLCJpZCI6ImQ1NTEyMzNmNmRkMiIsImZyb20iOiIyMDMxLTAzLTMxIn0.075cIUK2Z0GNQt-905G11ZvkqlxytAlfBhPfL8NTIu4MKwgExUEYJNiAWWu1St-z4q-hWjZ1Lj9YKpEuy5KZBw",
-  "2031-05": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzEtMTEtMzAiLCJpZCI6ImU2ZWZmYWY1ZmU3YSIsImZyb20iOiIyMDMxLTA0LTMwIn0.VMNkl9t9syksrfI4riKBBu4ba5cMWE7OiJGB9WLqUfQP5gPhxehgqL98Uhk_HijQ7BRxvypjTR4SoxRhhRgOAA",
-  "2031-06": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzEtMTItMzEiLCJpZCI6IjExZmE5MmFlMTNiYSIsImZyb20iOiIyMDMxLTA1LTMxIn0.SGGVDI8yU8xTTO9j5EXNIsParfXOPchmR5PZP8avCbmkT4apQzCcefut6E-VDwOtWOx7rm9k_YmEZYhJfDAsBA",
-  "2031-07": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzItMDEtMzEiLCJpZCI6ImYwNzRhYWQ0OWNiMSIsImZyb20iOiIyMDMxLTA2LTMwIn0.WiOhz3AArcdBmBc9Fidmh0oDX_ERDd6mGkaPGSiyq2I7V-Ui9HNpctfxCki7kvfaH6_L_rGKp0qKQYTSP2tDDA",
-  "2031-08": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzItMDItMjkiLCJpZCI6IjQ4NTNjYTczYTcwNSIsImZyb20iOiIyMDMxLTA3LTMxIn0.UHZ_lYwMhtOaUQAJx_4K9ouxf4rA0DT8K-FvYoGCaxU0to2YmR66hvGKzyvy3ri8XF4s7rwEuYVuWx_cz_CgBA",
-  "2031-09": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzItMDMtMzEiLCJpZCI6Ijg0ODY5ZDE2ZDRmNSIsImZyb20iOiIyMDMxLTA4LTMxIn0.9QsgNw1Ag6V_20GbwfpIQMkVP0bB7vbaM1BeoUoZ_TNY1twzbXITQd1XuShLzk5amalMoh72HAbx8Tl9LzyeDw",
-  "2031-10": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzItMDQtMzAiLCJpZCI6IjZkMzJjMjhjZmRkYSIsImZyb20iOiIyMDMxLTA5LTMwIn0.tGkaRgD5eLDZCaHiBTqWIswlWmXZfrD-x62Z4jPXDTiIsNR_mfID4AVq4djaDHtB4J2FlmRbClVkEpTKk9-DBQ",
-  "2031-11": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzItMDUtMzEiLCJpZCI6IjIzNmI0MDI0MjdmMCIsImZyb20iOiIyMDMxLTEwLTMxIn0.D-wu3OhF70y1jtyBhMzIifguQD8A1Gm1rY7Dg-cFEeuS9wuPI0sXuV9aISdiZ54e1ddyrgJJpuzof0r5og3LBQ",
-  "2031-12": "SKYPATRON1.eyJuIjoiU2t5bmV0IFBhdHJvbiIsImx2bCI6InBhdHJvbiIsImV4cCI6IjIwMzItMDYtMzAiLCJpZCI6IjFkZDQzZjYzOGNjYyIsImZyb20iOiIyMDMxLTExLTMwIn0.AjESFj4uCL7FB4WyLYIAmH6JDf_YkvjtTo3O6N807P0lMcYfZOT2d5pD8kR3qc3BApIdyUt_oTfl2rJFZJihCg"
+  "2026-12": "D5UD-C8TW-Y5F5",
+  "2027-01": "ERE7-2SQH-3439",
+  "2027-02": "JKD5-ZV76-VZRV",
+  "2027-03": "VTKR-6BP9-5WRM",
+  "2027-04": "7UAN-T2ZD-DEHK",
+  "2027-05": "S2CZ-FAQS-72RX",
+  "2027-06": "5M69-9KBF-R8BU",
+  "2027-07": "NNS5-44XY-ZR9N",
+  "2027-08": "7G97-65T6-VPX8",
+  "2027-09": "G8G3-W5WR-KQTP",
+  "2027-10": "SB8W-DKCT-DE74",
+  "2027-11": "VWRG-Q3FK-BGKW",
+  "2027-12": "PVDN-PQGQ-DSDQ",
+  "2028-01": "RG3Y-3PRR-EDTZ",
+  "2028-02": "QMZ6-CRKR-CUS7",
+  "2028-03": "VYUD-8J4T-RSC4",
+  "2028-04": "NZHD-W3Y2-XKG3",
+  "2028-05": "2W53-TSF5-BZWX",
+  "2028-06": "T3FY-XDKS-5VHX",
+  "2028-07": "DCA7-22R8-J5WS",
+  "2028-08": "GXCB-V7JS-RWVV",
+  "2028-09": "YE4Y-W8NJ-5DST",
+  "2028-10": "7J89-UNET-N3YY",
+  "2028-11": "A7B4-7DKP-SPPY",
+  "2028-12": "WF55-CUCF-BKD6",
+  "2029-01": "WAZ6-TRTH-YUEV",
+  "2029-02": "G62B-AXRH-9UTJ",
+  "2029-03": "N5BU-777T-CNH7",
+  "2029-04": "W833-EJFZ-8F3H",
+  "2029-05": "XJD6-4UUY-Y6C7",
+  "2029-06": "WXU3-2YUE-7FH6",
+  "2029-07": "YWBM-Q2KZ-RN4N",
+  "2029-08": "SY7M-WUAS-CYG4",
+  "2029-09": "6HHM-5YSN-QR25",
+  "2029-10": "SN4G-QVSW-9558",
+  "2029-11": "A976-RRS4-7EEB",
+  "2029-12": "NGB7-ZR4Q-6BFC",
+  "2030-01": "9FPE-A62S-ZWKM",
+  "2030-02": "4TE6-8FXA-6BYK",
+  "2030-03": "59SC-WWY7-6E87",
+  "2030-04": "GVB6-A93C-3SYW",
+  "2030-05": "S3Y5-JTKH-V2P8",
+  "2030-06": "MACR-N4NG-PZ2K",
+  "2030-07": "V5CF-YBV7-UV7S",
+  "2030-08": "AWQU-57FM-VZF4",
+  "2030-09": "85EP-Q8BE-MFES",
+  "2030-10": "JZHG-U3CH-FZD2",
+  "2030-11": "EPFE-AYYM-PP2Z",
+  "2030-12": "M76U-NMXG-YSRD",
+  "2031-01": "RH8N-WWBJ-EVFC",
+  "2031-02": "T2XB-SUTF-Q85B",
+  "2031-03": "ANYP-XJQU-FZN7",
+  "2031-04": "EMJT-FDT4-RZKP",
+  "2031-05": "RD5W-J85Y-966Q",
+  "2031-06": "YWKH-9R8U-2AXN",
+  "2031-07": "DCBQ-H4GE-BRKU",
+  "2031-08": "8MRX-NHK5-YF9Z",
+  "2031-09": "HEMK-NYBM-DMHD",
+  "2031-10": "FJUD-JY8U-3HNC",
+  "2031-11": "ZRMG-SWG3-85FV",
+  "2031-12": "D7BT-WD7K-43XG"
 };
 var now = new Date(), key = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
 var code = CODES[key];
@@ -131,7 +132,8 @@ if (code) {
   var end = new Date(now.getFullYear(), now.getMonth() + 7, 0);
   document.getElementById('until').textContent = end.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 } else {
-  box.value = 'Sorry, no code is ready for this month. Please email support@oakbarnbrewery.com and we will send yours.';
+  box.style.display = 'none';
+  box.parentNode.querySelector('p').textContent = 'Sorry, no code is ready for this month. Please email support@oakbarnbrewery.com and we will send yours.';
   document.getElementById('copy').style.display = 'none';
 }
 document.getElementById('copy').onclick = function () {
