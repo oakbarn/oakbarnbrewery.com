@@ -22,6 +22,8 @@
   h2 { margin:0 0 8px; font-size:1.4rem; }
   .lead { font-size:1.08rem; margin:0; }
   .small { font-size:.92rem; color:var(--muted); }
+  .note { margin:14px 0 0; padding:12px 14px; border-left:4px solid var(--amber); background:var(--bg); border-radius:6px; }
+  .caveat { font-size:.9rem; color:var(--muted); font-style:italic; margin:14px 0 0; text-align:center; }
   a { color:var(--oak); }
   nav { text-align:center; margin:8px 0 0; }
   nav a { margin:0 10px; font-weight:600; text-decoration:none; display:inline-block; }
@@ -52,6 +54,7 @@
     <p class="crumbs"><a href="./">Brewing guides</a> &middot; Building your brewery</p>
     <h1>A 3 vessel manifold you can upgrade</h1>
   </header>
+<p class="caveat">OakBarn has no formal brewing training. This is how we brew, and our own opinions: take them with a grain of salt. <a href="./#caveat">More</a></p>
 <section>
 <p class="lead">A 3 vessel brewery (Hot Liquor Tank, Mash Tun and Boil Kettle) is the classic home brewery, and the one that a manifold helps most. Here is how to lay one out to run fully by hand, with one pump or two, and build it so it can be automated later. Our own brew stand is hard piped like this, and we almost never move a hose on brew day.</p>
 </section>
@@ -103,10 +106,10 @@
 <ul>
 <li><b>3 vessels</b>, each with a bottom outlet and a return inlet: Hot Liquor Tank, Mash Tun (with a false bottom), Boil Kettle.</li>
 <li><b>1 brewing pump</b>, food grade, rated for boiling wort, mounted below the outlets.</li>
-<li><b>Hand valves</b> (all the same size):
+<li><b>Hand valves</b> (ball valves, all the same size). Butterfly valves are common on vessel outlets, and you can use either kind. But if you may automate the manifold later, motorized ball valves are much less expensive than motorized butterfly valves. A motorized butterfly valve is also a very different size from a manual one, and most are not electric, so the cost, the size and how they are usually run make them a poor choice for a home brewer. The only place we would ever put one is where cooled wort passes. That is the cold side: the hot side needs to be cleaned, but not like the cold side, because the hot liquids sanitize it (see <a href="cleaning-and-sanitizing.html">Cleaning and sanitizing</a>). We took apart the 3 piece ball valve on our kettle outlet after a couple of years. It was a bit dirty inside, but it never ruined a beer, because hot wort and boiling sanitize it every brew day. CIP after every brew: we leave all our valves in place and clean the entire manifold in place (CIP), except the valve to the fermentors. It is on the cold side, so it gets a little better hand cleaning, and a 3 piece ball valve comes apart easily for that. Once in a while, look inside the manifold to see that the CIP is working. We have never found any issues. We use a borescope through a manual valve at the end of our manifold. That valve is also where our extra external vessels connect (a DigiBoil, a BrewZilla and a Mash Tun), so through it we can chill their wort and transfer it to the fermentors, fill them with tap water, and clean them. An open end with a valve is a cheap way to make a manifold easy to grow. We have brewed since 2008 and have only motorized ball valves in our manifold: we started with manual ball valves and replaced them.
   <ul>
-  <li>1 on each vessel outlet onto the lower pipe (3), unless the vessels have their own.</li>
-  <li>1 on each vessel return off the upper pipe (3).</li>
+  <li>1 on each vessel outlet onto the lower pipe (3). You can skip these if your vessels have their own, but a valve on the manifold is much easier to swap for a motorized ball valve later.</li>
+  <li>1 on each vessel return off the upper pipe (3). The return can be a tangential inlet, a DIY tangential over the top, or a hook of bent copper tubing with a silicone hose that hangs over the top.</li>
   <li>1 pump outlet valve (1).</li>
   <li>1 Tap Water valve (1), plus a check valve, and a backflow preventer on the faucet where your plumbing code asks for it.</li>
   <li>1 Fermentor outlet valve (1).</li>
@@ -122,7 +125,7 @@
 <li><b>A thermometer or temperature probe</b> in a Tee after the pump (optional, very handy).</li>
 <li><b>A chiller</b> on the line to the fermentor (counterflow or plate), or an immersion chiller in the kettle.</li>
 
-<li><b>A sparge arm</b> for the mash tun and a <b>whirlpool inlet</b> on the kettle.</li>
+<li><b>A sparge arm</b> for the mash tun and a <b>whirlpool (tangential) inlet</b> on the kettle (or a copper one made to hang over the side, as in <a href="manifold-2-vessel.html">the 2 vessel guide</a>).</li>
 <li><b>A HERMS coil</b> in the Hot Liquor Tank (optional), with two more hand valves to route the mash through it.</li>
 </ul>
 </section>
@@ -142,8 +145,9 @@
 <p>The trick is to build the manifold by hand today in a way that never has to be torn apart tomorrow:</p>
 <ul>
 <li><b>One fitting size everywhere.</b> Pick one size of sanitary (tri-clamp) fitting and tube, and use it for every valve, Tee and Elbow. Then any hand valve can later be unclamped and swapped for a motorized valve of the same size, with no cutting.</li>
-<li><b>Leave room around each valve.</b> A motorized valve's actuator is much bigger than a hand valve's handle. Space the valves so one fits, and so you can still reach it.</li>
-<li><b>Put Tees where a sensor could go.</b> A capped Tee costs little now and later takes a flow meter, a temperature probe or a pressure sensor. Good places: right after each pump, and on the line into the boil kettle.</li>
+<li><b>Leave room around each valve.</b> A motorized valve and a manual valve take up roughly the same space on the manifold, so one replaces the other in the same spot. With tri-clamp fittings, you add the tri-clamp ends to both the manual and the motorized valves, but as long as you choose the same ends on both valves, you can simply reuse the tri-clamps from the manual valve on the motorized one.</li>
+<li><b>Put Tees where a sensor could go.</b> A capped Tee costs little now and later takes a flow meter, a temperature probe or a pressure sensor. Good places: right after each pump, and on the line into the boil kettle. For future planning, cap each one with a thermowell cap, ready for any future sensor.</li>
+<li><b>Put 5 inch straight extensions where a future valve or flow meter will go.</b> A 5 inch (about 13 cm) straight tri-clamp extension, or spool, holds the place now. Later you unclamp it and clamp the valve or flow meter in its spot.</li>
 <li><b>Mark every valve</b> with a number or name on a tag, and draw the manifold on paper. That drawing becomes your brew day valve list, and later your controller's map.</li>
 <li><b>Upgrade one valve at a time.</b> The valves you turn most often (pump outlets, the line into the kettle) are the first worth motorizing. A mix of hand and motorized valves works fine.</li>
 <li><b>Plan the cable runs and a dry place for a control box</b>, away from where hot water drips.</li>

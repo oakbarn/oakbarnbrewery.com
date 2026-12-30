@@ -22,6 +22,8 @@
   h2 { margin:0 0 8px; font-size:1.4rem; }
   .lead { font-size:1.08rem; margin:0; }
   .small { font-size:.92rem; color:var(--muted); }
+  .note { margin:14px 0 0; padding:12px 14px; border-left:4px solid var(--amber); background:var(--bg); border-radius:6px; }
+  .caveat { font-size:.9rem; color:var(--muted); font-style:italic; margin:14px 0 0; text-align:center; }
   a { color:var(--oak); }
   nav { text-align:center; margin:8px 0 0; }
   nav a { margin:0 10px; font-weight:600; text-decoration:none; display:inline-block; }
@@ -52,6 +54,7 @@
     <p class="crumbs"><a href="./">Brewing guides</a> &middot; Mash and sparge</p>
     <h1>Mashing: temperatures and rests</h1>
   </header>
+<p class="caveat">OakBarn has no formal brewing training. This is how we brew, and our own opinions: take them with a grain of salt. <a href="./#caveat">More</a></p>
 <section>
 <p class="lead">The mash is where you decide how sweet or dry the beer will be. Crushed malt sits in hot water, and the malt's own enzymes cut its starch into sugars. The temperature you pick decides which enzymes do most of the work.</p>
 </section>
@@ -71,7 +74,7 @@
 <tr><td>152&nbsp;&deg;F / 67&nbsp;&deg;C</td><td>Medium body</td><td>Most ales</td></tr>
 <tr><td>156&nbsp;&deg;F / 69&nbsp;&deg;C</td><td>Sweet, full body</td><td>Stouts, Scottish ales, milds</td></tr>
 </table>
-<p>Most single rest mashes run 60 minutes. A low mash can run 75 to 90 minutes so the beta amylase has time to finish.</p>
+<p>Most mashes run <b>60 to 90 minutes</b>. A low mash wants the longer end, so the beta amylase has time to finish. Check with an iodine test before you move on.</p>
 </section>
 <section>
 <h2>Step mashes</h2>
@@ -96,9 +99,17 @@
 <li>Recirculating systems hold the temperature for you, but keep the flow gentle so the grain bed doesn't pack down.</li>
 </ul>
 </section>
-<section>
-<h2>Is it done?</h2>
-<p>An <b>iodine test</b> tells you when the starch is gone: put a few drops of wort (no grain) on a white plate and add a drop of iodine. Black or purple means starch is still there; no change means it is done. Throw the sample away afterwards.</p>
+<section id="iodine-test">
+<h2>Is it done? The iodine test</h2>
+<p>Iodine turns dark blue or black when it touches starch. That makes it an easy check that the enzymes have finished turning the starch into sugar. Do it near the end of the mash, at 60 minutes, and again at 90 if needed.</p>
+<ol class="steps">
+<li><b>Get the iodine:</b> plain drugstore tincture of iodine (the kind for cuts) works, or an iodophor sanitizer.</li>
+<li><b>Take a sample of liquid only</b>, a teaspoon from the top of the mash, and put it on a <b>white plate or tile</b> so the color is easy to see. Leave out any grain or husk: bits of grain turn dark on their own and fool the test.</li>
+<li><b>Let it cool</b> for a moment, then add a drop or two of iodine next to it and let them run together.</li>
+<li><b>Read the color.</b> Dark blue, purple or black: starch is still there, so give the mash more time and test again in 10 to 15 minutes. No change (it stays the brown or red-brown of the iodine and wort): conversion is done, and you can mash out and sparge.</li>
+<li><b>Throw the sample away</b> and rinse the plate. Never put a tested sample back in the mash: iodine is not something to drink.</li>
+</ol>
+<p>Modern malts often convert in 30 minutes or less, but a full 60 to 90 minute mash still helps, most of all for a dry beer: the test shows the starch is gone, not that the sugars are the kind you want.</p>
 </section>
   <div class="pager"><a href="brewing-water.html">&larr; Water for brewing</a><a href="fly-sparge-by-hand.html">Fly sparging by hand &rarr;</a></div>
   <footer>

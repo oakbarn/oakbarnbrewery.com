@@ -22,6 +22,8 @@
   h2 { margin:0 0 8px; font-size:1.4rem; }
   .lead { font-size:1.08rem; margin:0; }
   .small { font-size:.92rem; color:var(--muted); }
+  .note { margin:14px 0 0; padding:12px 14px; border-left:4px solid var(--amber); background:var(--bg); border-radius:6px; }
+  .caveat { font-size:.9rem; color:var(--muted); font-style:italic; margin:14px 0 0; text-align:center; }
   a { color:var(--oak); }
   nav { text-align:center; margin:8px 0 0; }
   nav a { margin:0 10px; font-weight:600; text-decoration:none; display:inline-block; }
@@ -52,13 +54,14 @@
     <p class="crumbs"><a href="./">Brewing guides</a> &middot; Building your brewery</p>
     <h1>A 2 vessel manifold you can upgrade</h1>
   </header>
+<p class="caveat">OakBarn has no formal brewing training. This is how we brew, and our own opinions: take them with a grain of salt. <a href="./#caveat">More</a></p>
 <section>
 <p class="lead">A manifold is a set of pipes and valves that ties your vessels and pump together, so on brew day you turn valves instead of moving hoses. This page shows a simple manifold for a <b>2 vessel brewery with one pump</b>, run fully by hand, and built so it can be automated later without starting over.</p>
 </section>
 <section>
 <h2>The 2 vessels</h2>
 <ul>
-<li><b>Boil Kettle</b>: heats the strike water first, then takes the wort and boils it. A whirlpool (tangential) inlet on its side is very useful.</li>
+<li><b>Boil Kettle</b>: heats the strike water first, then takes the wort and boils it. A whirlpool (tangential) inlet on its side is very useful, but a tangential inlet over the side can easily be made from copper pipe: it hangs over the rim, runs down inside the kettle wall, and ends in a 90&deg; elbow near the bottom, pointing along the wall so the wort spins. Don't put any push-to-connect fittings in the liquid, and solder the 90 at the bottom, using lead-free solder and flux made for drinking water.</li>
 <li><b>Mash Tun</b>: holds the mash. Its return goes in over the grain, through a sparge arm or a return tube, so the wort can be recirculated.</li>
 </ul>
 <p>With only two vessels there is no Hot Liquor Tank, so most 2 vessel brewers <b>batch sparge</b> or do <b>no sparge</b>. Heat the sparge water in the kettle before the first runnings go in, hold it in a spare insulated container, or use a small second pot such as an electric kettle.</p>
@@ -93,10 +96,10 @@
 <ul>
 <li><b>2 vessels</b> with a bottom outlet and a return inlet each: the Boil Kettle and the Mash Tun (with a false bottom).</li>
 <li><b>1 brewing pump</b>, food grade, rated for boiling wort, mounted below the vessel outlets.</li>
-<li><b>Hand valves</b> (ball or butterfly, same size):
+<li><b>Hand valves</b> (ball valves, all the same size). Butterfly valves are common on vessel outlets, and you can use either kind. But if you may automate the manifold later, motorized ball valves are much less expensive than motorized butterfly valves. A motorized butterfly valve is also a very different size from a manual one, and most are not electric, so the cost, the size and how they are usually run make them a poor choice for a home brewer. The only place we would ever put one is where cooled wort passes. That is the cold side: the hot side needs to be cleaned, but not like the cold side, because the hot liquids sanitize it (see <a href="cleaning-and-sanitizing.html">Cleaning and sanitizing</a>). We took apart the 3 piece ball valve on our kettle outlet after a couple of years. It was a bit dirty inside, but it never ruined a beer, because hot wort and boiling sanitize it every brew day. CIP after every brew: we leave all our valves in place and clean the entire manifold in place (CIP), except the valve to the fermentors. It is on the cold side, so it gets a little better hand cleaning, and a 3 piece ball valve comes apart easily for that. Once in a while, look inside the manifold to see that the CIP is working. We have never found any issues. We use a borescope through a manual valve at the end of our manifold. That valve is also where our extra external vessels connect (a DigiBoil, a BrewZilla and a Mash Tun), so through it we can chill their wort and transfer it to the fermentors, fill them with tap water, and clean them. An open end with a valve is a cheap way to make a manifold easy to grow. We have brewed since 2008 and have only motorized ball valves in our manifold: we started with manual ball valves and replaced them.
   <ul>
-  <li>1 on each vessel outlet onto the lower pipe (2). Skip these if your vessels already have their own outlet valves.</li>
-  <li>1 on each vessel return off the upper pipe (2).</li>
+  <li>1 on each vessel outlet onto the lower pipe (2). You can skip these if your vessels already have their own outlet valves. But if you may automate later, a valve on the manifold is much easier to replace, because a motorized ball valve fits basically the same as a manual ball valve.</li>
+  <li>1 on each vessel return off the upper pipe (2). The return itself can be a tangential inlet, a homemade (DIY) tangential over the top, or even a simple hook of bent copper tubing with a silicone hose attached that hangs over the top.</li>
   <li>1 on the pump outlet, to set the flow (1).</li>
   <li>1 on the Tap Water (1), plus a <b>check valve</b> and, where your plumbing code asks for it, a backflow preventer on the faucet.</li>
   <li>1 on the Fermentor outlet (1).</li>
@@ -112,7 +115,7 @@
 <li><b>A thermometer or temperature probe</b> in a Tee after the pump (optional, very handy).</li>
 <li><b>A chiller</b> on the line to the fermentor (counterflow or plate), or an immersion chiller in the kettle.</li>
 
-<li><b>A sparge arm or return tube</b> for the mash tun, and a <b>whirlpool inlet</b> on the kettle (optional).</li>
+<li><b>A sparge arm or return tube</b> for the mash tun, and a <b>whirlpool (tangential) inlet</b> on the kettle (optional).</li>
 </ul>
 </section>
 
@@ -121,8 +124,9 @@
 <p>The trick is to build the manifold by hand today in a way that never has to be torn apart tomorrow:</p>
 <ul>
 <li><b>One fitting size everywhere.</b> Pick one size of sanitary (tri-clamp) fitting and tube, and use it for every valve, Tee and Elbow. Then any hand valve can later be unclamped and swapped for a motorized valve of the same size, with no cutting.</li>
-<li><b>Leave room around each valve.</b> A motorized valve's actuator is much bigger than a hand valve's handle. Space the valves so one fits, and so you can still reach it.</li>
-<li><b>Put Tees where a sensor could go.</b> A capped Tee costs little now and later takes a flow meter, a temperature probe or a pressure sensor. Good places: right after each pump, and on the line into the boil kettle.</li>
+<li><b>Leave room around each valve.</b> A motorized valve and a manual valve take up roughly the same space on the manifold, so one replaces the other in the same spot. With tri-clamp fittings, you add the tri-clamp ends to both the manual and the motorized valves, but as long as you choose the same ends on both valves, you can simply reuse the tri-clamps from the manual valve on the motorized one.</li>
+<li><b>Put Tees where a sensor could go.</b> A capped Tee costs little now and later takes a flow meter, a temperature probe or a pressure sensor. Good places: right after each pump, and on the line into the boil kettle. For future planning, cap each one with a thermowell cap, ready for any future sensor.</li>
+<li><b>Put 5 inch straight extensions where a future valve or flow meter will go.</b> A 5 inch (about 13 cm) straight tri-clamp extension, or spool, holds the place now. Later you unclamp it and clamp the valve or flow meter in its spot.</li>
 <li><b>Mark every valve</b> with a number or name on a tag, and draw the manifold on paper. That drawing becomes your brew day valve list, and later your controller's map.</li>
 <li><b>Upgrade one valve at a time.</b> The valves you turn most often (pump outlets, the line into the kettle) are the first worth motorizing. A mix of hand and motorized valves works fine.</li>
 <li><b>Plan the cable runs and a dry place for a control box</b>, away from where hot water drips.</li>
