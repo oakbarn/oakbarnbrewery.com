@@ -81,7 +81,8 @@
 <section>
 <h2 id="steps">Step by step</h2>
 <ol class="steps">
-<li><b>Load the Skynet firmware</b> on the ESP32. Plug it into the computer and use <b>&#9776; Menu &gt; Interfaces &gt; &#9889; Load firmware</b> in Skynet Panel, then <b>Add as an Interface</b>. Skynet Panel&rsquo;s Help page <i>Load firmware</i> has the details.</li>
+<li><b>Load the Skynet firmware</b> on the ESP32. Plug it into the computer and use <b>&#9776; Menu &gt; Interfaces &gt; &#9889; Load firmware</b> in Skynet Panel, then <b>Add as an Interface</b>. Skynet Panel&rsquo;s Help page <i>Load firmware</i> has the details.
+<br><b>No USB Port in the list?</b> Windows may be missing the driver for the board&rsquo;s USB chip. In Device Manager it shows as a line with a yellow &#9888; under <b>Other devices</b>, such as <b>CP2102 USB to UART Bridge Controller</b>. Install the chip maker&rsquo;s driver (for a CP2102: the <a href="https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers" rel="noopener" target="_blank">CP210x driver from Silicon Labs</a>; for a CH340: the WCH CH340 driver), then unplug the board and plug it back in.</li>
 <li><b>Wire the probe to the adapter board</b>, following the adapter maker&rsquo;s instructions: usually red to VCC, yellow (or white) to DAT, and black to GND. Some probes use other colors: check yours.</li>
 <li><b>Wire the adapter board to the ESP32</b>, with the board unplugged: <b>VCC to 3.3V</b>, <b>GND to GND</b>, and <b>DAT to GPIO&nbsp;4</b>, the ESP32 pin Skynet Panel offers first for One-Wire probes.</li>
 <li><b>Add each probe in Skynet Panel.</b> On the Build Tab, add a Device of type <b>Probe (temperature) &gt; DS18B20</b>. The first probe asks for a <b>New 1-Wire circuit</b>: pick <b>GPIO&nbsp;4</b>. The next probes on that pin join the same circuit.</li>
