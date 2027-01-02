@@ -71,7 +71,8 @@
 <section>
 <h2 id="need">What you need</h2>
 <ul>
-<li><b>One ESP32 board.</b> A board on a screw terminal shield is easiest: the wires go under screws, not solder.</li>
+<li><b>One ESP32 board.</b> A board on a screw terminal shield is easiest: the wires go under screws, not solder.
+<p class="note"><b>Check it first.</b> If your ESP32 came already plugged into a screw shield, check that the pin names on the ESP32 match the names on the shield beside them before you plug in the USB. Some come plugged in backwards. Then every screw name is wrong, and a pin can seem to be on all the time, just like bad firmware. I received 3 ESP32s with screw shields, and all 3 were plugged in upside down. Also, <b>CMD</b>, next to 5V, is easy to misread as <b>GND</b>. Don&rsquo;t connect anything to it.</p></li>
 <li><b>DS18B20 waterproof temperature probes</b>, one for each place you want to watch: the HLT, the mash, the kettle or a fermentor. DS18B20 probes talk on <b>One-Wire</b> (also written 1-Wire): several probes can share the same three wires and one pin, each with its own number.</li>
 <li><b>A small DS18B20 adapter board.</b> The probe screws into it, and it already has the <b>4.7k ohm pull-up resistor</b> the probes need. No soldering.</li>
 <li><b>A USB cable that carries data</b> (some cables only charge), and the computer that runs Skynet Panel.</li>
